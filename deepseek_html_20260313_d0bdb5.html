@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT OPINIONS - CCTU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff9e6;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Simple Header */
+        .header {
+            background: #ffd700;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #8b6912;
+            font-size: 2rem;
+        }
+
+        .header p {
+            color: #8b6912;
+            font-size: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        /* Form Box */
+        .form-box {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+            border: 2px solid #ffd700;
+        }
+
+        .form-box h2 {
+            color: #8b6912;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #8b6912;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ffd700;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #b8860b;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ffd700;
+            color: #8b6912;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #e6c200;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Message */
+        .message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Simple Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #ffd700;
+            margin-top: 2rem;
+            color: #8b6912;
+        }
+
+        .footer p {
+            margin: 0.3rem 0;
+        }
+
+        .footer .developer {
+            font-weight: bold;
+        }
+
+        /* Simple Decoration */
+        .decoration {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #ffd700;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                margin: 1rem;
+                padding: 0;
+            }
+            
+            .form-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Header -->
+    <div class="header">
+        <h1>📢 STUDENT OPINIONS</h1>
+        <p>Cape Coast Technical University</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Simple Decoration -->
+        <div class="decoration">
+            <span>⚙️</span>
+            <span>🔧</span>
+            <span>🔩</span>
+        </div>
+
+        <!-- Form Box -->
+        <div class="form-box">
+            <h2>Share Your Thoughts</h2>
+            
+            <form id="opinionForm">
+                <div class="form-group">
+                    <label for="studentName">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="studentName" 
+                        placeholder="knarf divine"
+                        value="knarf divine"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="opinion">Your Opinion / Suggestion</label>
+                    <textarea 
+                        id="opinion" 
+                        placeholder="What's on your mind? Share with MESA Executives..."
+                        required
+                    ></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    SUBMIT TO MESA
+                </button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- Simple Info -->
+        <div style="text-align: center; margin-top: 1rem; color: #8b6912;">
+            <p>All opinions are reviewed by MESA Executives</p>
+        </div>
+    </div>
+
+    <!-- Simple Footer -->
+    <div class="footer">
+        <p>© 2026 MESA - Cape Coast Technical University</p>
+        <p>Collaborated with <span class="developer">knarf divine</span></p>
+        <p style="font-size: 0.9rem;">For Students of Engineering</p>
+    </div>
+
+    <script>
+        document.getElementById('opinionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const opinion = document.getElementById('opinion').value.trim();
+            const messageDiv = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Simple validation
+            if (!name || !opinion) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Please fill in all fields';
+                
+                setTimeout(() => {
+                    messageDiv.className = 'message';
+                }, 3000);
+                return;
+            }
+            
+            if (opinion.length < 5) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Opinion must be at least 5 characters';
+                
+                setTimeout(() => {
+                    messageDiv.className = 'message';
+                }, 3000);
+                return;
+            }
+            
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SUBMITTING...';
+            
+            // Simulate submission
+            setTimeout(() => {
+                messageDiv.className = 'message success';
+                messageDiv.textContent = '✅ Thank you! Your opinion has been sent to MESA Executives';
+                
+                // Clear only opinion field
+                document.getElementById('opinion').value = '';
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'SUBMIT TO MESA';
+                
+                // Hide message after 4 seconds
+                setTimeout(() => {
+                    messageDiv.className = 'message';
+                }, 4000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
